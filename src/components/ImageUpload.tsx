@@ -10,8 +10,9 @@ export default function ImageUpload({ onImageSelect }: ImageUploadProps) {
   const [preview, setPreview] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
 
-  const handleFile = (file: File) => {
+  const processFile = (file: File) => {
     if (!file.type.startsWith("image/")) {
       alert("Por favor, selecione uma imagem (JPG, PNG ou WEBP).");
       return;
@@ -55,12 +56,12 @@ export default function ImageUpload({ onImageSelect }: ImageUploadProps) {
     e.preventDefault();
     setIsDragging(false);
     const file = e.dataTransfer.files[0];
-    if (file) handleFile(file);
+    if (file) processFile(file);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) handleFile(file);
+    if (file) processFile(file);
   };
 
   return (
@@ -69,6 +70,14 @@ export default function ImageUpload({ onImageSelect }: ImageUploadProps) {
         ref={fileRef}
         type="file"
         accept="image/jpeg,image/png,image/webp"
+        onChange={handleChange}
+        className="hidden"
+      />
+      <input
+        ref={cameraRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        capture="environment"
         onChange={handleChange}
         className="hidden"
       />
@@ -139,6 +148,32 @@ export default function ImageUpload({ onImageSelect }: ImageUploadProps) {
             JPG, PNG ou WEBP • Máximo 5MB
           </p>
         </div>
+      </div>
+
+      {/* Botão Câmera */}
+      <div className="mt-3 flex justify-center">
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            cameraRef.current?.click();
+          }}
+          className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium py-2.5 px-5 rounded-xl transition-all duration-200 text-sm border border-zinc-700 hover:border-zinc-500"
+        >
+          <svg
+            className="w-5 h-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={1.5}
+              d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z"
+            />
+          </svg>
+          Tirar Foto com a Câmera
+        </button>
       </div>
     </div>
   );
