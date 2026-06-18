@@ -1,34 +1,42 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "Roast & Fix — A IA Destroa Suas Fotos",
+  title: "ZOOU - A IA que te Zoou",
   description:
-    "Envie sua foto e a IA faz um roast ácido de graça. Depois, descubra como melhorar. Humor garantido.",
+    "Descubra o que a IA realmente pensa sobre você em 10 segundos. Zoação personalizada, humor impiedoso, compartilhável.",
   openGraph: {
-    title: "Roast & Fix — A IA Destroa Suas Fotos",
+    title: "ZOOU - A IA que te Zoou",
     description:
-      "Envie sua foto e a IA faz um roast ácido de graça. Depois, descubra como melhorar.",
+      "Gere uma zoação personalizada sobre você, seu perfil ou sua vida.",
+    images: ["/og-image.png"],
     type: "website",
     locale: "pt_BR",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Roast & Fix — A IA Destroa Suas Fotos",
+    title: "ZOOU - A IA que te Zoou",
     description:
-      "Envie sua foto e a IA faz um roast ácido de graça. Depois, descubra como melhorar.",
+      "Descubra o que a IA realmente pensa sobre você",
+    images: ["/og-image.png"],
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
 };
 
 export default function RootLayout({
@@ -39,7 +47,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#0a0a0a]">{children}</body>
     </html>
