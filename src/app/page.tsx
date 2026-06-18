@@ -6,6 +6,31 @@ import RoastCard from "@/components/RoastCard";
 import SolutionCard from "@/components/SolutionCard";
 import ShareButtons from "@/components/ShareButtons";
 
+const UI = {
+  pt: {
+    title1: "Roast",
+    title2: "Fix",
+    subtitle: "Descubra por que suas fotos são péssimas.",
+    roastBtn: "Destruir Minha Foto",
+    analyzing: "Analisando...",
+    tryAnother: "Testar outra foto",
+    error: "Erro ao gerar roast. Tente novamente.",
+    footer: "Feito com ☕ e humor",
+    powered: "Powered by Gemini AI",
+  },
+  en: {
+    title1: "Roast",
+    title2: "Fix",
+    subtitle: "Find out why your photos are terrible.",
+    roastBtn: "Destroy My Photo",
+    analyzing: "Analyzing...",
+    tryAnother: "Try another photo",
+    error: "Failed to generate roast. Try again.",
+    footer: "Made with ☕ and humor",
+    powered: "Powered by Gemini AI",
+  },
+} as const;
+
 export default function Home() {
   const [image, setImage] = useState<string | null>(null);
   const [mimeType, setMimeType] = useState<string>("image/jpeg");
@@ -15,6 +40,8 @@ export default function Home() {
   const [paid, setPaid] = useState(false);
   const [lang, setLang] = useState<"pt" | "en">("pt");
   const [error, setError] = useState("");
+
+  const t = UI[lang];
 
   const handleImageSelect = (base64: string, mime: string) => {
     setImage(base64);
@@ -44,17 +71,25 @@ export default function Home() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || "Erro ao gerar roast.");
+        throw new Error(data.error || t.error);
       }
 
       setRoast(data.roast);
       setSolution(data.solution);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Erro desconhecido.";
+      const msg = err instanceof Error ? err.message : t.error;
       setError(msg);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleReset = () => {
+    setImage(null);
+    setRoast("");
+    setSolution("");
+    setPaid(false);
+    setError("");
   };
 
   return (
@@ -64,16 +99,14 @@ export default function Home() {
         <div className="text-center mb-10">
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">
             <span className="bg-gradient-to-r from-red-500 via-orange-400 to-yellow-400 bg-clip-text text-transparent">
-              Roast
+              {t.title1}
             </span>
             <span className="text-zinc-400 mx-2">&</span>
             <span className="bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">
-              Fix
+              {t.title2}
             </span>
           </h1>
-          <p className="text-zinc-500 mt-3 text-lg">
-            Descubra por que suas fotos são péssimas.
-          </p>
+          <p className="text-zinc-500 mt-3 text-lg">{t.subtitle}</p>
         </div>
 
         {/* Language Toggle */}
@@ -104,7 +137,7 @@ export default function Home() {
 
         {/* Upload */}
         <div className="mb-8">
-          <ImageUpload onImageSelect={handleImageSelect} />
+          <ImageUpload onImageSelect={handleImageSelect} lang={lang} />
         </div>
 
         {/* Generate Button */}
@@ -117,25 +150,13 @@ export default function Home() {
             {loading ? (
               <span className="flex items-center justify-center gap-3">
                 <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                  <circle
-                    className="opacity-25"
-                    cx="12"
-                    cy="12"
-                    r="10"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    fill="none"
-                  />
-                  <path
-                    className="opacity-75"
-                    fill="currentColor"
-                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                  />
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
                 </svg>
-                Analisando...
+                {t.analyzing}
               </span>
             ) : (
-              "🔥 Destruir Minha Foto"
+              `🔥 ${t.roastBtn}`
             )}
           </button>
         )}
@@ -150,35 +171,24 @@ export default function Home() {
         {/* Results */}
         {roast && (
           <div className="mt-8 space-y-6">
-            <RoastCard text={roast} />
+            <RoastCard text={roast} lang={lang} />
+            <ShareButtons roastText={roast} lang={lang} />
+            <SolutionCard text={solution} paid={paid} onUnlock={() => setPaid(true)} lang={lang} />
 
-            <ShareButtons roastText={roast} />
-
-            <SolutionCard
-              text={solution}
-              paid={paid}
-              onUnlock={() => setPaid(true)}
-            />
-
-            {/* Reset */}
             <button
-              onClick={() => {
-                setImage(null);
-                setRoast("");
-                setSolution("");
-                setPaid(false);
-                setError("");
-              }}
+              onClick={handleReset}
               className="w-full bg-zinc-900 hover:bg-zinc-800 text-zinc-400 font-medium py-3 px-6 rounded-xl transition-all duration-200 text-sm border border-zinc-800"
             >
-              📸 Testar outra foto
+              📸 {t.tryAnother}
             </button>
           </div>
         )}
 
         {/* Footer */}
         <div className="mt-16 text-center text-zinc-700 text-xs">
-          <p>Feito com ☕ ehumor • Powered by Gemini AI</p>
+          <p>
+            {t.footer} • {t.powered}
+          </p>
         </div>
       </div>
     </div>

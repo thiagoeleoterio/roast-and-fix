@@ -4,16 +4,19 @@ import { useState } from "react";
 
 interface ShareButtonsProps {
   roastText: string;
+  lang: "pt" | "en";
 }
 
-export default function ShareButtons({ roastText }: ShareButtonsProps) {
+export default function ShareButtons({ roastText, lang }: ShareButtonsProps) {
   const [copied, setCopied] = useState(false);
 
-  const shortRoast = roastText.length > 100
-    ? roastText.slice(0, 100) + "..."
-    : roastText;
+  const shortRoast =
+    roastText.length > 100 ? roastText.slice(0, 100) + "..." : roastText;
 
-  const shareText = `A IA me destruiu com um roast: "${shortRoast}" 😂🔥 Faça o seu em roastandfix.com`;
+  const shareText =
+    lang === "pt"
+      ? `A IA me destruiu com um roast: "${shortRoast}" Faça o seu em roastandfix.com`
+      : `AI destroyed me with a roast: "${shortRoast}" Try it at roastandfix.com`;
 
   const handleCopy = async () => {
     try {
@@ -21,22 +24,26 @@ export default function ShareButtons({ roastText }: ShareButtonsProps) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      alert("Erro ao copiar. Tente manualmente.");
+      alert(lang === "pt" ? "Erro ao copiar." : "Failed to copy.");
     }
   };
 
   const handleTwitter = () => {
-    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
-    window.open(url, "_blank");
+    window.open(
+      `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`,
+      "_blank"
+    );
   };
 
   const handleWhatsApp = () => {
-    const url = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-    window.open(url, "_blank");
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(shareText)}`,
+      "_blank"
+    );
   };
 
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="flex flex-wrap gap-2">
       <button
         onClick={handleCopy}
         className="flex items-center gap-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium py-2 px-4 rounded-xl transition-all duration-200 text-sm border border-zinc-700"
@@ -46,14 +53,14 @@ export default function ShareButtons({ roastText }: ShareButtonsProps) {
             <svg className="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
-            Copiado!
+            {lang === "pt" ? "Copiado!" : "Copied!"}
           </>
         ) : (
           <>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
             </svg>
-            Copiar
+            {lang === "pt" ? "Copiar" : "Copy"}
           </>
         )}
       </button>
