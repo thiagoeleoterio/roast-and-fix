@@ -5,7 +5,8 @@
 
 Descubra o que a IA realmente pensa sobre você em 10 segundos. Zoação personalizada, humor impiedoso, compartilhável.
 
-**Produção:** https://zoou.vercel.app
+**Produção:** https://roast-and-fix.vercel.app  
+**Status:** ✅ MVP Deployado (v0.1.0)
 
 ## Stack
 
@@ -94,7 +95,7 @@ Acesse http://localhost:3000
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Chave API Google Gemini | [AI Studio](https://aistudio.google.com/apikey) |
 | `STRIPE_SECRET_KEY` | Chave secreta Stripe | [Stripe Dashboard](https://dashboard.stripe.com/apikeys) |
 | `STRIPE_WEBHOOK_SECRET` | Secret do webhook Stripe | [Stripe Webhooks](https://dashboard.stripe.com/webhooks) |
-| `NEXT_PUBLIC_URL` | URL pública do app | `https://zoou.vercel.app` |
+| `NEXT_PUBLIC_URL` | URL pública do app | `https://roast-and-fix.vercel.app` |
 | `NEXT_PUBLIC_POSTHOG_KEY` | Chave PostHog | [PostHog](https://app.posthog.com/project/keys) |
 | `UPSTASH_REDIS_REST_URL` | URL Upstash Redis | [Upstash Console](https://console.upstash.com) |
 | `UPSTASH_REDIS_REST_TOKEN` | Token Upstash Redis | Upstash Console |
@@ -221,6 +222,11 @@ vercel --prod
 ```
 
 O projeto está linkado ao Vercel. Push no `main` dispara deploy automático.
+
+**Status do Deploy:**
+- ✅ Build passando
+- ✅ Deploy produção ativo
+- ⚠️ Variáveis de ambiente (Stripe, Upstash, PostHog) precisam ser configuradas no painel do Vercel
 
 ## Comandos Úteis
 
