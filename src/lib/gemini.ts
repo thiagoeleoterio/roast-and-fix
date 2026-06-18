@@ -21,7 +21,7 @@ export async function analyzeImage(
   lang: "pt" | "en" = "pt"
 ): Promise<RoastResult> {
   const model = genAI.getGenerativeModel({
-    model: "gemini-1.5-flash",
+    model: "gemini-2.5-flash",
     systemInstruction: lang === "pt" ? SYSTEM_PROMPT_PT : SYSTEM_PROMPT_EN,
   });
 
